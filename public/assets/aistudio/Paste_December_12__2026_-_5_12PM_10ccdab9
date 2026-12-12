@@ -1,0 +1,936 @@
+मैले तपाईंको GitHub Repository को प्रारम्भिक संरचना जाँच्न सुरु गरेको छु।
+
+**MindSparQ Official Website**
+
+Public repository
+
+# **MindSparQ Education and Technology**
+
+Repository: `roadofriot/mindsparq-official-website`
+
+- Technology: TypeScript
+- Default branch: `main`
+- Repository: Public
+- Existing structure: Website, CMS, Admin Panel, Authentication, SEO र Documentation
+- Repository मा पहिले नै Website, Admin Panel, Security र SEO सम्बन्धी Audit Documents पनि छन्।
+
+  Repository metadata र source structure को प्रारम्भिक निरीक्षण।
+
+  [Open GitHub repository](https://github.com/roadofriot/mindsparq-official-website?utm_source=chatgpt.com)
+
+**एउटा महत्त्वपूर्ण कुरा:** म यसलाई केवल सामान्य वेबसाइटको रूपमा सुधार्ने सुझाव दिने छैन। यसको लक्ष्य MindSparQ को एउटा Professional Digital Business Platform बनाउने हो, जसले विद्यार्थी, अभिभावक, विद्यालय, शिक्षक, ग्राहक र सम्भावित साझेदार सबैलाई सेवा दिन सकोस्।
+
+यसको मूल्याङ्कनमा पाँचवटा कुरा मुख्य हुनेछन्:
+
+1. वेबसाइटको गुणस्तर र User Experience।
+2. Admin/CMS को पूर्णता र व्यवस्थापन क्षमता।
+3. SEO, Google Search र AI Search Visibility।
+4. Security, Privacy र Data Protection।
+5. Business Growth, Lead Generation र Automation।
+
+## **1. प्रारम्भिक प्राविधिक विश्लेषण**
+
+तपाईंको Repository सामान्य Landing Page मात्र होइन। यसमा एउटा ठूलो CMS र Learning Platform बनाउने प्रयास भएको देखिन्छ।
+
+### **हाल देखिएको संरचना**
+
+## **MindSparQ Digital Platform**
+
+**Public Website**
+
+Homepage · About · Programs · Courses · Events · Blog · Team · Contact
+
+**Admin CMS**
+
+Website Builder, Pages, Design, Media, Blog, Programs, Courses, Events, Team
+
+**Learning Platform**
+
+Authentication, Learner Dashboard, Courses, Lessons, User Roles
+
+**Backend & Infrastructure**
+
+Supabase · PostgreSQL · Auth · Storage · Cloudflare Pages · CDN
+
+### **हालको Admin Panel मा देखिएका Modules**
+
+| Module                   | हालको संरचनामा |
+| ------------------------ | -------------- |
+| Dashboard                | छ              |
+| Website Builder          | छ              |
+| Page Manager             | छ              |
+| Header / Footer Designer | छ              |
+| Section Manager          | छ              |
+| Design Customizer        | छ              |
+| Media Library            | छ              |
+| Programs Manager         | छ              |
+| Courses Manager          | छ              |
+| Blog CMS                 | छ              |
+| Team Manager             | छ              |
+| Events Manager           | छ              |
+| User Management          | छ              |
+| Audit Logs               | छ              |
+| Revision History         | छ              |
+| AI Assistant             | छ              |
+| Advertisement Manager    | छ              |
+
+यसको अर्थ हामीले सबै कुरा फेरि शून्यबाट बनाउनुपर्दैन। पहिले भएका सुविधाहरूको वास्तविक कार्यक्षमता, सुरक्षा र आपसी एकीकरण जाँचेर सुधार गर्नुपर्छ।
+
+### **मैले प्रारम्भिक रूपमा देखेका महत्त्वपूर्ण जोखिमहरू**
+
+**1. Security Headers**
+
+Review आवश्यक
+
+`public/_headers` मा CSP ले `unsafe-inline` र `unsafe-eval` अनुमति दिएको छ। यसले Content Security Policy को सुरक्षा प्रभाव कमजोर बनाउन सक्छ। प्रयोग भएका Script र Style को वास्तविक आवश्यकता जाँचेर क्रमशः Nonce/Hash आधारित नीति लागू गर्नुपर्छ।
+
+**2. Environment Configuration**
+
+Review आवश्यक
+
+`.env.example` मा `VITE_SUPABASE_*` र `NEXT_PUBLIC_SUPABASE_*` दुवै प्रकारका variables छन्। एउटै स्पष्ट configuration standard बनाउनुपर्छ। Publishable key सार्वजनिक client configuration हुन सक्छ, तर Service Role Key वा Database Password कहिल्यै frontend मा हुनुहुँदैन।
+
+**3. SEO Rendering**
+
+Review आवश्यक
+
+React + Vite SPA भएकोले Google तथा अन्य Search Engines ले प्रत्येक पेजको वास्तविक Content, Title, Description र Structured Data सही रूपमा प्राप्त गर्छन् कि गर्दैनन् परीक्षण गर्नुपर्छ। केवल JavaScript बाट Meta Tags परिवर्तन गर्नु पर्याप्त नहुन सक्छ।
+
+**4. Admin Authorization**
+
+Critical review
+
+`ProtectedRoute` मा Frontend Role Check छ। तर वास्तविक सुरक्षा Database RLS Policies, RPC Functions र Server-side Authorization मा पनि लागू भएको हुनुपर्छ। Frontend मा Admin URL लुकाउनु मात्र सुरक्षा होइन।
+
+**5. SEO Sitemap**
+
+Review आवश्यक
+
+Static sitemap मा Courses, Blogs र Team Profiles छन्। CMS बाट नयाँ सामग्री थप्दा Sitemap स्वतः अपडेट हुन्छ कि हुँदैन र सबै URL वास्तवमै उपलब्ध छन् कि छैनन् जाँच्नुपर्छ।
+
+यी अहिले Source Code बाट देखिएका जाँच गर्नुपर्ने विषय हुन्; बाह्य परीक्षण नगरी तिनलाई पुष्टि भएको Security Vulnerability भन्न मिल्दैन।
+
+## **2. Professional Admin Panel कस्तो हुनुपर्छ?**
+
+मेरो सिफारिसमा तपाईंको Admin Panel लाई एउटा Integrated **MindSparQ Control Center** बनाउनुपर्छ।
+
+यसमा सामान्य Content Management भन्दा पनि सम्पूर्ण डिजिटल व्यवसाय व्यवस्थापन गर्ने क्षमता हुनुपर्छ।
+
+[AI Content System for Organizations](https://images.openai.com/static-rsc-4/furyAg8o8UDS_QiYi13hXA2wS3Z5fy8u3mhgZWNGEq1NHZyRL6_rm7TaRKP6GtdcwzVSAtk2RlNDSAgnxbBiw3RyN9AQeE1iCjTQ7n11qy2vW1E3tl7EyEIFvsvIL0HLyO0m5_gJ-PUEQdbqAjz7ExD3Q-C1rDOsHnCXCSTiALA?purpose=inline)
+
+[content.one](https://www.content.one/?utm_source=chatgpt.com)
+
+### **A. Dashboard**
+
+- Website visitors र page views
+- नयाँ inquiries र leads
+- Program-wise inquiry statistics
+- Course enrollment
+- Recent activities
+- Pending blog approvals
+- Website health status
+- SEO performance summary
+- Security alerts
+- AI-generated recommendations
+
+### **B. Website Management**
+
+- Visual drag-and-drop page builder
+- Header, Footer र Navigation Manager
+- Global color, font र typography settings
+- Section visibility controls
+- Reusable content blocks
+- Desktop, Tablet, Mobile preview
+- Draft, Preview र Publish
+- Scheduled publishing
+- Revision comparison
+- One-click rollback
+
+### **C. Content Management**
+
+- Programs and Services
+- Courses and Curriculum
+- Blog and Articles
+- Events and Workshops
+- Team and Trainers
+- Testimonials
+- Gallery and Media
+- FAQs
+- Certificates and Achievements
+- Downloadable Resources
+
+### **D. SEO Management**
+
+प्रत्येक पेजमा छुट्टै SEO Editor हुनुपर्छ:
+
+- SEO Title
+- Meta Description
+- Focus Keyword
+- Secondary Keywords
+- Canonical URL
+- Open Graph Image
+- Social Sharing Preview
+- Schema Markup
+- Index / Noindex
+- Sitemap Inclusion
+- Internal Linking Suggestions
+- SEO Score
+- Broken Link Detection
+
+### **E. User and Staff Management**
+
+- Super Admin
+- Owner
+- Admin
+- Editor
+- Content Writer
+- SEO Manager
+- Teacher
+- Student
+- Parent
+
+हरेक Role को Permission छुट्टाछुट्टै हुनुपर्छ।
+
+उदाहरण: Content Writer ले Article लेख्न सक्छ, तर Owner को अनुमति बिना Publish गर्न सक्दैन।
+
+### **F. AI Management Center**
+
+- AI Content Assistant
+- SEO Article Generator
+- Nepali ↔ English Translator
+- Grammar and Content Reviewer
+- Keyword Research Assistant
+- AI FAQ Generator
+- Schema Generator
+- Content Quality Checker
+- Duplicate Content Detection
+- AI Image Alt Text Generator
+- AI Search Visibility Analyzer
+
+AI ले स्वतः Publish वा महत्वपूर्ण Website Settings परिवर्तन गर्नुहुँदैन। Approval आवश्यक हुनुपर्छ।
+
+## **3. वास्तविक कमजोरीहरू: Code-Level Audit**
+
+यो भाग सबैभन्दा महत्त्वपूर्ण छ। मैले Documentation मा लेखिएको कुरा मात्र विश्वास नगरी सम्बन्धित Source Code र Database Policies पनि हेरेको छु।
+
+High priority findings
+
+### **3.1 Contact Form वास्तवमै काम गरिरहेको छैन**
+
+`src/pages/ContactPage.tsx` मा Form Submit गर्दा:
+
+- Form Validation हुन्छ।
+- स्थानीय रूपमा Submission Ready अवस्था देखाइन्छ।
+- Email App खोल्ने विकल्प दिइन्छ।
+- तर Form ले Inquiry Database मा Save गर्दैन।
+- Admin Panel मा वास्तविक Lead पुग्दैन।
+
+Source मा नै Remote Database Call नगरेको टिप्पणी छ।
+
+**यो व्यावसायिक रूपमा ठूलो कमजोरी हो।**
+
+हामीले यस्तो बनाउनुपर्छ:
+
+**नयाँ Inquiry Workflow**
+
+1. Visitor ले Website मा Form भर्छ।
+2. Supabase Database मा Inquiry Save हुन्छ।
+3. Admin Dashboard मा नयाँ Lead देखिन्छ।
+4. Admin ले Assign, Follow-up र Status Update गर्छ।
+5. WhatsApp / Email बाट ग्राहकलाई जवाफ दिन सकिन्छ।
+6. Admission भयो भने Conversion Record हुन्छ।
+
+यसमा Lead Status राख्नुपर्छ:
+
+`New → Contacted → Follow-up → Interested → Enrolled / Closed`
+
+साथमा Source Tracking: Google, Facebook, Instagram, TikTok, Referral, Website।
+
+### **3.2 Website Analytics मा वास्तविक तथ्याङ्क छैन**
+
+`src/services/analyticsService.ts` मा मैले एउटा गम्भीर समस्या भेटेँ।
+
+यसमा पहिलेबाटै यी Baseline Values राखिएका छन्:
+
+| Analytics      | Code मा राखिएको प्रारम्भिक संख्या |
+| -------------- | --------------------------------- |
+| Total Visits   | 12,480                            |
+| Today Visits   | 142                               |
+| Weekly Visits  | 985                               |
+| Monthly Visits | 3,840                             |
+
+यी वास्तविक प्रमाणित Website Visits होइनन्। Local Storage को डेटा नभएमा पनि यस्तै संख्या देखाइन्छ।
+
+त्यसैले Admin Dashboard मा वास्तविक Visitor Statistics भनेर देखाउनु हुँदैन।
+
+**सुधार:**
+
+- Real Page View Tracking
+- Unique Visitors
+- Sessions
+- Traffic Sources
+- Country / City (privacy-conscious)
+- Device and Browser
+- Landing Pages
+- Conversion Rate
+- Inquiry Attribution
+- Google Search Performance
+
+Google Analytics 4 वा Cloudflare Web Analytics जडान गर्न सकिन्छ। वास्तविक र अनुमानित तथ्याङ्क छुट्टै देखाउनुपर्छ।
+
+### **3.3 Learning Content मा Database Authorization को जोखिम**
+
+मैले `20261015000002_rls_policies.sql` जाँचेँ।
+
+Courses Table मा Enrollment सम्बन्धी सुरक्षा छ। तर `course_modules` र `lessons` का SELECT Policies मा प्रकाशित सामग्री हेर्न अनुमति दिने नियम धेरै फराकिलो छ।
+
+अहिलेको नीति मुख्य रूपमा `status = 'published'` मा निर्भर छ। यसले Course को वास्तविक Access Type र Enrollment अवस्था जाँच नगरी Published Lessons पढ्न मिल्ने अवस्था सिर्जना गर्न सक्छ।
+
+Critical review
+
+यसलाई सुधार्दा:
+
+- Public Preview Lessons मात्र Guest ले हेर्न पाउने।
+- Free Course का Lessons निर्धारित नियमअनुसार उपलब्ध हुने।
+- Paid/Private Lessons मा Enrollment Verification अनिवार्य हुने।
+- Admin र Teacher लाई उनीहरूको अनुमति अनुसार पहुँच हुने।
+- Database स्तरमा नै सबै नियम लागू हुने।
+
+यो केवल Frontend मा Login लगाएर समाधान हुँदैन।
+
+### **3.4 Audit Log मा Data Integrity समस्या**
+
+Database Policy मा Authenticated Users ले `audit_logs` मा Insert गर्न पाउने व्यवस्था छ।
+
+यसको अर्थ सामान्य Authenticated User ले पनि आफ्नो अधिकारभन्दा बाहिरको गतिविधि विवरण लेख्ने प्रयास गर्न सक्छ।
+
+Audit Log विश्वसनीय हुनका लागि:
+
+- Actor ID Server बाट निर्धारण हुनुपर्छ।
+- सामान्य User ले Arbitrary Audit Events लेख्न नपाउनुपर्छ।
+- Sensitive Events Trusted RPC वा Server Function बाट मात्र लेखिनुपर्छ।
+- Role Changes, Publishing, Deletion र Settings Changes को पुरानो/नयाँ अवस्था सुरक्षित राखिनुपर्छ।
+
+### **3.5 Owner Access Management**
+
+`AuthContext.tsx` मा दुईवटा Email लाई Hardcoded Owner Recognition दिइएको छ।
+
+यो Database मा Role Grant गर्ने तरिका होइन, तर Frontend मा Owner/Staff Access निर्धारण गर्ने अतिरिक्त बाटो हो।
+
+यसलाई हटाएर Database मा सुरक्षित Owner Role र आवश्यक परे Recovery Procedure प्रयोग गर्नुपर्छ।
+
+### **3.6 CSP Security**
+
+हालको Content Security Policy मा:
+
+- `unsafe-inline`
+- `unsafe-eval`
+
+अनुमति छन्।
+
+यसलाई एकैचोटि हटाउँदा हालको React/CMS सुविधाहरू बिग्रन सक्छन्। त्यसैले पहिले Report-Only Policy, त्यसपछि Nonce/Hash र अन्त्यमा Strict CSP लागू गर्नुपर्छ।
+
+### **3.7 अन्य Security सुधारहरू**
+
+| विषय     | आवश्यक सुधार                                              |
+| -------- | --------------------------------------------------------- |
+| Login    | MFA for privileged accounts                               |
+| Session  | Session expiry र revocation                               |
+| Password | Rate limit र recovery security                            |
+| Upload   | Server-side MIME verification र file signature inspection |
+| XSS      | Markdown Sanitization र HTML validation                   |
+| Database | RLS automated regression tests                            |
+| API      | Rate limiting र abuse prevention                          |
+| Secrets  | Secret scanning र key rotation                            |
+| Backup   | नियमित encrypted backup र restore test                    |
+| Admin    | Login history र suspicious activity alerts                |
+| Privacy  | Student/Child Data Protection                             |
+| Recovery | Emergency Owner Recovery                                  |
+
+विशेष गरी विद्यार्थी र बालबालिकाको जानकारी संकलन हुने भएकाले Privacy र Access Control लाई सामान्य Marketing Website भन्दा बढी प्राथमिकता दिनुपर्छ।
+
+## **4. SEO: Google मा माथि कसरी ल्याउने?**
+
+अहिले Website मा केही राम्रो Technical SEO Foundation छन्:
+
+- EducationalOrganization JSON-LD
+- Open Graph
+- Twitter Cards
+- Robots.txt
+- XML Sitemap
+- Dynamic Page Meta Management
+- Course र Blog Schema Generator
+
+तर यी सुविधा Code मा हुनु र Google मा सही रूपमा काम गर्नु फरक कुरा हो।
+
+### **4.1 सबैभन्दा पहिले सुधार गर्नुपर्ने SEO समस्या**
+
+**समस्या A: Single Page Application Rendering**
+
+अहिले React + Vite प्रयोग गरिएको छ। `index.html` मा एउटा सामान्य Title र Description छ। अन्य Pages को Meta Tags JavaScript बाट परिवर्तन हुन्छन्।
+
+Google ले JavaScript Render गर्न सक्छ, तर अन्य Search Crawlers र Social Sharing Bots ले प्रत्येक पेजको सही Metadata नदेख्न सक्छन्।
+
+मेरो सिफारिस:
+
+- Public Pages को Static Pre-rendering वा SSR।
+- प्रत्येक Page को Unique Title र Description।
+- प्रत्येक URL को सही Canonical URL।
+- प्रत्येक Blog/Course को छुट्टै Social Preview।
+- Nepali र English को सही Language Metadata।
+
+Google ले पनि JavaScript SEO का लागि SSR वा Pre-rendering उपयोगी हुने बताएको छ।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://developers.google.com\&sz=32)
+
+developers.google.com+1
+
+
+
+**समस्या B: Sitemap वास्तविक CMS सँग जोडिएको छैन**
+
+`generateSitemap.mjs` मा Courses, Blogs र Team Profiles का Fixed Seed Slugs राखिएका छन्।
+
+यसले नयाँ Blog वा Course थपिँदा Sitemap मा स्वतः समावेश हुने सुनिश्चित गर्दैन।
+
+सुधार:
+
+- Supabase बाट Published Content पढ्ने।
+- वास्तविक Published URLs मात्र Sitemap मा राख्ने।
+- Last Modified Date वास्तविक Database बाट लिने।
+- Deleted/Archived URLs हटाउने।
+- आवश्यक परे Redirect र Canonical Validation गर्ने।
+- Sitemap Update हुँदा Search Engines लाई सूचित गर्ने।
+
+**समस्या C: Business Information Consistency**
+
+Repository का विभिन्न ठाउँमा Address विवरण फरक देखिन्छ:
+
+- Butwal-11, Gyanbhoomi Path
+- Kalikanagar तथा Kalika Manavgyan नजिकको विवरण
+
+यी सबै एउटै वास्तविक आधिकारिक Address हो कि होइन पुष्टि गर्नुपर्छ। फोन, Email, Business Name, Address र Map Location सबै ठाउँमा समान हुनुपर्छ।
+
+Local SEO का लागि यो निकै महत्त्वपूर्ण छ।
+
+### **4.2 MindSparQ का लागि SEO Page Architecture**
+
+मेरो सिफारिसमा प्रत्येक मुख्य Program को छुट्टै Landing Page हुनुपर्छ।
+
+**Proposed SEO Website Structure**
+
+**Homepage**
+
+MindSparQ Education & Technology – Butwal, Nepal
+
+**Programs**
+
+Abacus & Mental Mathematics
+
+Vedic Mathematics
+
+AI Coding for Kids
+
+Robotics & STEM Education
+
+Drone Technology Training
+
+DMIT & Learning Assessment
+
+Handwriting Development
+
+Public Speaking & Personality Development
+
+Teacher Training & Parenting
+
+**Knowledge Center**
+
+- Educational Articles
+- Parent Guides
+- Teacher Resources
+- STEM Education in Nepal
+- Learning Tips
+
+  **Institutional Information**
+- About MindSparQ
+- Founder & Leadership
+- Our Trainers
+- Achievements & Certifications
+- School Partnerships
+- Contact & Location
+
+### **4.3 Target Keywords**
+
+| Primary Keyword                 | Target Market |
+| ------------------------------- | ------------- |
+| Abacus Classes in Butwal        | Local         |
+| Mental Math Classes in Butwal   | Local         |
+| Robotics Classes in Butwal      | Local         |
+| AI Coding for Kids in Nepal     | National      |
+| STEM Education in Nepal         | National      |
+| Vedic Mathematics Classes Nepal | National      |
+| Coding Classes for Kids Nepal   | National      |
+| DMIT Test in Butwal             | Local         |
+| Teacher Training in Nepal       | National      |
+
+प्रत्येक Keyword लाई एउटा मुख्य Page सँग जोड्नुपर्छ। सबै Keywords Homepage मा थुपार्नु राम्रो SEO होइन।
+
+### **4.4 Local SEO**
+
+[The Ultimate Guide to Google My Business](https://images.openai.com/static-rsc-4/XDzKSNi_OKZKXCSJk_qNyEaQHiyOFoELoZUMbSuAEbH-A0QcqQNJ_vtrPGVx3ZfPFDkk3uv8MJxLUIgA0IcYy43-uspt1U94W7Mr--GLa6zNwCln-ZyQ4dQq2YMLHqCMFKLFOmECosXJyJUyznKYYOX71v-lAxxeERSbhIHGSjs?purpose=inline)
+
+[semrush.com](https://www.semrush.com/blog/google-my-business/?utm_source=chatgpt.com)
+
+- Google Business Profile Verify गर्ने।
+- सही Business Category छान्ने।
+- वास्तविक Office Photos राख्ने।
+- Opening Hours राख्ने।
+- Phone र Website जोड्ने।
+- वास्तविक ग्राहकबाट Genuine Reviews लिने।
+- Website मा Google Maps Location राख्ने।
+- प्रत्येक Program बाट Inquiry गर्न मिल्ने बनाउने।
+
+Google मा Local Business खोज्दा Website र Google Business Profile दुवैको महत्त्व हुन्छ।
+
+## **5. AI Search Visibility: ChatGPT, Gemini र Google AI मा MindSparQ कसरी देखाउने?**
+
+तपाईंको लक्ष्य केवल Google मा Rank गर्नु होइन। मानिसले AI लाई प्रश्न गर्दा पनि MindSparQ एउटा विश्वसनीय विकल्पको रूपमा देखिनुपर्छ।
+
+उदाहरण:
+
+- Best Abacus Classes in Butwal?
+- Where can children learn Robotics in Nepal?
+- Best AI Coding Classes for Kids in Butwal?
+- Which institute provides STEM training in Rupandehi?
+- Where can teachers learn Robotics in Nepal?
+
+यी प्रश्नको उत्तर दिने विश्वसनीय सामग्री Website मा हुनुपर्छ।
+
+### **5.1 AI-Friendly Content Architecture**
+
+प्रत्येक मुख्य विषयमा स्पष्ट जानकारी हुनुपर्छ:
+
+1. संस्था के हो?
+2. कहाँ अवस्थित छ?
+3. कुन सेवा दिन्छ?
+4. कुन उमेर समूहका लागि हो?
+5. Course Duration कति हो?
+6. Learning Outcomes के हुन्?
+7. Trainers को Qualification के हो?
+8. वास्तविक विद्यार्थीका उपलब्धि के छन्?
+9. Admission कसरी गर्ने?
+10. सम्पर्क कसरी गर्ने?
+
+AI Search का लागि सामग्री सजिलै बुझिने, तथ्यमा आधारित र स्पष्ट Heading तथा प्रश्न–उत्तर संरचनामा हुनुपर्छ।
+
+### **5.2 Structured Data**
+
+प्रयोग गर्नुपर्ने Schema Types:
+
+| Schema                  | प्रयोग                                                  |
+| ----------------------- | ------------------------------------------------------- |
+| EducationalOrganization | संस्थाको पहिचान                                         |
+| LocalBusiness           | वास्तविक स्थानीय व्यवसाय विवरण, उपयुक्त प्रकार चयन गरेर |
+| Course                  | Course Details                                          |
+| CourseInstance          | वास्तविक Course Offering                                |
+| Person                  | Founder र Trainers                                      |
+| BlogPosting             | Articles                                                |
+| Event                   | Workshops                                               |
+| BreadcrumbList          | Page Hierarchy                                          |
+| VideoObject             | Educational Videos                                      |
+
+Schema मा वास्तविक जानकारी मात्र राख्ने। नभएका Rating, Accreditation, Student Numbers वा Reviews कहिल्यै थप्नु हुँदैन।
+
+### **5.3 AI Crawler Accessibility**
+
+विशेष रूपमा जाँच्नुपर्ने:
+
+- OAI-SearchBot
+- Googlebot
+- Bingbot
+- अन्य वैध Search Crawlers
+
+हालको `robots.txt` मा `User-agent: *` लाई अनुमति दिइएको छ। त्यसैले OAI-SearchBot लाई robots.txt बाट छुट्टै Block गरिएको देखिँदैन। तर Cloudflare Firewall, Bot Protection र वास्तविक HTTP Response पनि जाँच्नुपर्छ।
+
+OpenAI को आधिकारिक निर्देशनअनुसार OAI-SearchBot लाई Crawl अनुमति र Hosting/CDN बाट पहुँच आवश्यक हुन्छ।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://help.openai.com\&sz=32)
+
+OpenAI Help Center+1
+
+
+
+### **5.4 AI Authority Building**
+
+मेरो सिफारिस:
+
+- Founder को Professional Profile।
+- Trainers का Verified Profiles।
+- वास्तविक Student Projects।
+- वास्तविक Workshop Photos र Videos।
+- प्रमाणित Certificates र Partnerships।
+- Original Nepali Educational Articles।
+- Parent/Teacher Resource Center।
+- School Collaboration Case Studies।
+- YouTube Videos सँग सम्बन्धित Article Pages।
+- एउटै संस्थागत जानकारी सबै Digital Platforms मा एकरूप राख्ने।
+
+मुख्य रणनीति
+
+AI मा देखिनका लागि कुनै गोप्य SEO Trick छैन। Google को आधिकारिक मार्गदर्शनले पनि Generative AI Search का लागि मूल SEO, Crawlability, Helpful Content र विश्वसनीय जानकारीलाई नै आधार मानेको छ।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://developers.google.com\&sz=32)
+
+developers.google.com+1
+
+
+
+## **6. Admin Panel को Professional Upgrade**
+
+माथि उल्लेख भएका Modules बाहेक केही महत्वपूर्ण Business Management सुविधाहरू थप्नुपर्छ।
+
+[CRM for Sales Teams | BrixiAI](https://images.openai.com/static-rsc-4/kjnp0M6NkvXrOIRCmHTAjJUvv--0nzg_gEuHvkCuqLnwkgOJkYQVqvwE8q4xlGdJ5ddNPdLzv-chmRuaQ-rMcr1YkpaNhT-AbeFzUK4iihwGb9cQlMVeTUrUluEkKZqB8pVTxaVJdP0aHggn-vGJWSR_U3275V6uhS-a5SttiEQ?purpose=inline)
+
+[brixi.ai](https://brixi.ai/crm?utm_source=chatgpt.com)
+
+### **नयाँ Modules थप्ने सिफारिस**
+
+| Module               | काम                               |
+| -------------------- | --------------------------------- |
+| CRM & Leads          | सबै Customer Inquiries            |
+| Admission Manager    | Student Admission Tracking        |
+| Enquiry Follow-up    | Follow-up Schedule                |
+| Notification Center  | Email, WhatsApp, Website Alerts   |
+| Testimonials Manager | Reviews and Success Stories       |
+| SEO Command Center   | Technical and Content SEO         |
+| Marketing Campaigns  | Campaign and UTM Tracking         |
+| Reports & Analytics  | Business Performance              |
+| Backup & Restore     | Data Recovery                     |
+| Integration Manager  | External API Connections          |
+| Security Center      | Login, Sessions, Security Alerts  |
+| Translation Manager  | Nepali / English Content          |
+| Website Health       | Broken Links, Errors, Performance |
+
+### **Admin Dashboard को नयाँ Navigation**
+
+**MindSparQ Control Center**
+
+Proposed
+
+**OVERVIEW**
+
+Dashboard
+
+Reports
+
+Activity Feed
+
+**WEBSITE**
+
+Page Builder
+
+Pages
+
+Header & Footer
+
+Navigation
+
+Design System
+
+Media Library
+
+**CONTENT**
+
+Programs
+
+Courses
+
+Blog
+
+Events
+
+Team
+
+Testimonials
+
+FAQs
+
+**GROWTH & MARKETING**
+
+SEO Center
+
+AI Search Visibility
+
+CRM & Leads
+
+Campaigns
+
+Analytics
+
+**LEARNING**
+
+Learners
+
+Enrollments
+
+Curriculum
+
+Certificates
+
+**ADMINISTRATION**
+
+Staff & Roles
+
+Permissions
+
+Notifications
+
+Integrations
+
+Audit Logs
+
+**SYSTEM**
+
+Security Center
+
+Backups
+
+Settings
+
+System Health
+
+### **Admin Panel मा हुनैपर्ने Professional Features**
+
+1. Global Search – सबै Content, Users, Leads र Courses खोज्ने।
+2. Keyboard Shortcuts – छिटो काम गर्न।
+3. Bulk Actions – एकैपटक धेरै Content Update गर्ने।
+4. Auto Save – काम हराउन नदिने।
+5. Undo / Redo – गल्ती सुधार्ने।
+6. Version History – पुरानो Content Restore गर्ने।
+7. Responsive Admin – Mobile बाट पनि चल्ने।
+8. Dark / Light Theme।
+9. Notification Inbox।
+10. Activity History।
+11. Permission-Based Menu।
+12. Confirmation Before Destructive Actions।
+
+## **7. Website को Design र User Experience सुधार**
+
+[Education website ui design by aroon.ui on Dribbble](https://images.openai.com/static-rsc-4/Ld8ATvmzHXwImE3vU72CSpoQgDHDHGBRi9PE9zJ67F6COKSkTOR7yRb3Frzw45ivYlCuH5J6wog51JkoHK4XxDvuR699CxALPhf26lpBAx9R-pmsfNIJTxLgvvkoY_9ByHGPToF0nJudhIdIxE4OdD53_mOT5I_nRwKS7XsJcWk?purpose=inline)
+
+[Tech learning Education landing page ux ui design :: Behance](https://images.openai.com/static-rsc-4/SnIoMkafQM8lHI9ShGcunVvKWb2bwusS1Ih5G0J6kOUf7gg2nbOrrTzPy7XNMGc3fYMneNUhh5LxF-l-FlSUSRU-2D-a-5tWiqkwjqeAobxv7E_0KhoB5swn8cKpgVbyuQRx2JufInzsbMzlOWFn4_laO7qZZL9MZmbxeEX9xFc?purpose=inline)
+
+[King’s College of the Philippines Website Design Analysis | DesignRush](https://images.openai.com/static-rsc-4/eOHfVD5JPUCbm7mpklUMIoaZeFORprhwGne-TWX7sjFrE9erMpPpF1PBrxR33fFxmW_McixvsYem0Kcd8Y_JbGlxo6qWZc2Gr8PtJWhEsVdmXu_Tm4OJlQD5OUyBBL6aXNOMofyUO2NefrJq-Ep-FwJnUVelUT6EFJBJz2OzR68?purpose=inline)
+
+16
+
+मेरो सिफारिसमा MindSparQ को Design System यस्तो हुनुपर्छ:
+
+- Professional, Premium, Minimal Interface।
+- Consistent Typography।
+- वास्तविक संस्थागत Photos र Videos।
+- राम्रो Mobile Navigation।
+- Fast-loading Hero Section।
+- स्पष्ट Program Cards।
+- प्रत्येक Program मा Inquiry CTA।
+- WhatsApp Floating Contact।
+- Mobile Sticky Admission Button।
+- Testimonials र Achievements।
+- School Partnership Section।
+- Clear Footer with Contact and Location।
+
+अर्को महत्त्वपूर्ण कुरा: Homepage लाई धेरै Animation र Banner ले भरिदिनु हुँदैन। अभिभावकले पहिलो 10 सेकेन्डमै MindSparQ ले के सिकाउँछ, कसलाई सिकाउँछ र कसरी Admission गर्ने भन्ने बुझ्न सक्नुपर्छ।
+
+## **8. Performance र Technical Quality**
+
+हामीले यी लक्ष्य राख्नुपर्छ:
+
+| Metric                 | Target        |
+| ---------------------- | ------------- |
+| Lighthouse Performance | 90+           |
+| Accessibility          | 95+           |
+| Best Practices         | 95+           |
+| SEO                    | 95+           |
+| LCP                    | ≤ 2.5 seconds |
+| INP                    | ≤ 200 ms      |
+| CLS                    | ≤ 0.1         |
+
+यी लक्ष्य हुन्, अहिले प्राप्त भइसकेका Score होइनन्।
+
+थप सुधार:
+
+- WebP / AVIF Images
+- Responsive Image Sizes
+- Lazy Loading
+- Code Splitting
+- Font Optimization
+- Remove Unused Dependencies
+- Reduce JavaScript Bundle
+- Cache Optimization
+- Error Monitoring
+- Automated Lighthouse CI
+
+## **9. एउटा महत्त्वपूर्ण Architecture निर्णय**
+
+म अहिलेको सम्पूर्ण Technology Stack फेर्न सिफारिस गर्दिनँ।
+
+हालको React + Vite + TypeScript + Supabase + Cloudflare लाई नै सुधार्नु राम्रो हुन्छ।
+
+तर एउटा भविष्यको योजना राख्नुपर्छ:
+
+## **MindSparQ Digital Ecosystem**
+
+**Official Website**
+
+Public Website · SEO · CMS · CRM · Leads
+
+**Shared Secure API & Identity Layer**
+
+Authentication · Permissions · Notifications · Integrations
+
+**MindSparQ OS**
+
+ERP · Finance · Staff · Operations
+
+**Learning Platform**
+
+LMS · Students · Parents · Teachers
+
+यसरी Website, ERP र LMS ले आवश्यक जानकारी सुरक्षित API मार्फत आदानप्रदान गर्न सक्छन्। एउटै Database मा सबै कुरा मिसाएर अनावश्यक जोखिम सिर्जना गर्नु हुँदैन।
+
+## **10. Step-by-Step Website Upgrade Roadmap**
+
+अब सबैभन्दा महत्त्वपूर्ण कुरा: हामीले कुन क्रममा काम गर्ने?
+
+मेरो सिफारिसमा निम्न चरणहरूमा काम गरौँ।
+
+## **MindSparQ Website Transformation Plan**
+
+1. **Phase 0 – Complete Technical Audit**
+
+   अहिलेको काम
+   - Repository को सम्पूर्ण Source Review
+   - Dependency Vulnerability Scan
+   - Database Schema Review
+   - RLS Policy Audit
+   - Admin Module Testing
+   - Deployment Configuration
+   - Backup and Recovery Review
+
+   Deliverable: Final Audit Report + Prioritized Bug List
+2. **Phase 1 – Critical Security & Data Integrity**
+   - Lesson Access Policies
+   - Audit Log Protection
+   - Owner Access Hardening
+   - CSP Improvement
+   - Upload Security
+   - Authentication and Session Protection
+
+   Deliverable: Security-Hardened Website
+3. **Phase 2 – Functional Website**
+   - Contact Form Database Integration
+   - CRM & Inquiry Management
+   - Real Analytics
+   - Notification System
+   - Broken Features Fix
+   - Real Data Validation
+
+   Deliverable: Fully Functional Business Website
+4. **Phase 3 – Professional Admin Panel**
+   - Admin Dashboard Redesign
+   - Visual Page Builder
+   - CMS Improvements
+   - Role and Permission Management
+   - Auto Save and Revision
+   - Mobile Admin
+   - System Settings
+
+   Deliverable: Professional Control Center
+5. **Phase 4 – SEO & AI Visibility**
+   - SSR / Pre-rendering
+   - Dynamic Sitemap
+   - SEO Manager
+   - Structured Data
+   - Google Search Console
+   - Google Business Profile
+   - AI Search Crawler Accessibility
+   - Bilingual Content Strategy
+
+   Deliverable: Search-Optimized Website
+6. **Phase 5 – Design & Performance**
+   - Premium UI
+   - Responsive Improvements
+   - Image Optimization
+   - Core Web Vitals
+   - Accessibility
+   - Performance Monitoring
+
+   Deliverable: Production-Ready Experience
+7. **Phase 6 – Automation & Ecosystem Integration**
+   - AI Content Assistant
+   - Lead Automation
+   - Email / WhatsApp Notifications
+   - MindSparQ OS Integration
+   - LMS Integration
+   - Business Reporting
+
+   Deliverable: Integrated Digital Ecosystem
+
+## **11. अहिलेको Audit बाट अन्तिम निष्कर्ष**
+
+## **Audit Summary**
+
+| क्षेत्र               | प्रारम्भिक निष्कर्ष                     |
+| --------------------- | --------------------------------------- |
+| Technology Foundation | राम्रो                                  |
+| Website Architecture  | राम्रो आधार                             |
+| Admin Panel           | धेरै Modules, कार्यक्षमता परीक्षण बाँकी |
+| CMS                   | सुधार आवश्यक                            |
+| Security              | केही उच्च प्राथमिकताका जोखिम            |
+| Contact & CRM         | वास्तविक Integration आवश्यक             |
+| Analytics             | तथ्याङ्क प्रणाली पुनर्निर्माण आवश्यक    |
+| Technical SEO         | राम्रो आधार, महत्त्वपूर्ण सुधार आवश्यक  |
+| AI Visibility         | थप रणनीति आवश्यक                        |
+| Performance           | वास्तविक परीक्षण बाँकी                  |
+| Documentation         | Code सँग मिलाउनुपर्ने                   |
+
+यो Source Code आधारित प्रारम्भिक मूल्याङ्कन हो, प्रमाणित Production Security Certification वा Live Performance Report होइन।
+
+### **Audit मा भेटिएको अर्को समस्या: Documentation र Code बीच फरक**
+
+Repository का Audit Documents मा Contact Form Database मा Save हुने, Analytics सञ्चालनमा रहेको र केही CMS Features पूरा भएको दाबी छ। तर मैले जाँचेका वर्तमान Source Files मा Contact Form केवल स्थानीय रूपमा Review हुन्छ र Analytics मा कृत्रिम Baseline Values छन्।
+
+त्यसैले पुराना Audit Reports लाई वास्तविक परीक्षणको विकल्प मान्नु हुँदैन।
+
+**अझै बाँकी रहेका परीक्षण:**
+
+- Live Website को HTTP Status र SSL।
+- Cloudflare Firewall Configuration।
+- Google Search Console Indexing।
+- वास्तविक Lighthouse Scores।
+- सबै 215 Repository Entries को पूर्ण Security/Dependency Scan।
+- Supabase को Live Production Policies र Storage Configuration।
+- सबै Admin Routes को वास्तविक Functional Testing।
+
+यस वातावरणबाट तपाईंको Live Domain खोल्न सकिएन। त्यसैले वेबसाइट Down छ भन्ने निष्कर्ष निकालेको छैन। Repository मा पनि कुनै परिवर्तन वा Deployment गरेको छैन।
+
+## **12. अब हामी कसरी अगाडि बढ्ने?**
+
+मेरो सिफारिस छ, सीधै Design परिवर्तन गर्न नजाऔँ।
+
+पहिले Phase 0 पूरा गरौँ। त्यसपछि जोखिमको आधारमा काम गरौँ।
+
+**पहिलो चरणमा म तपाईंको Antigravity IDE का लागि यस्तो Execution Plan तयार गर्न चाहन्छु:**
+
+1. सम्पूर्ण Repository Read-Only Audit।
+2. प्रत्येक Page र Admin Module को Functional Test।
+3. Supabase Migration र RLS Security Test।
+4. SEO तथा Sitemap Validation।
+5. Dependency र Secret Scan।
+6. Existing Features नबिगारी सुधार गर्नुपर्ने File-by-File सूची।
+7. प्रत्येक समस्या P0 / P1 / P2 / P3 मा वर्गीकरण।
+8. त्यसपछि मात्र नयाँ Branch मा सुधार सुरु गर्ने।
+
+मेरो एउटा स्पष्ट नियम हुनेछ: **पहिले Backup, त्यसपछि Audit, त्यसपछि Fix, त्यसपछि Test र अन्त्यमा Deploy।** Production मा सिधै प्रयोग गरिने परिवर्तन बिना परीक्षण लागू गर्ने छैनौँ।
+
+**अब पहिलो कामका रूपमा Phase 0 को Complete Read-Only Audit र Antigravity Execution Instructions तयार गरौँ।** त्यसपछि रिपोर्टका आधारमा एकएक चरणमा वेबसाइटलाई Professional स्तरमा लैजाऔँ।

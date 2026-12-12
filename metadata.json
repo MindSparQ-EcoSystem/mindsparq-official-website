@@ -1,0 +1,6 @@
+{
+  "name": "MindSparQ Education & Technology",
+  "description": "Official digital platform, learning portal, and integrated Control Center (CMS, CRM, Real Analytics, SEO & AI Center) for MindSparQ Education & Technology in Butwal, Nepal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
