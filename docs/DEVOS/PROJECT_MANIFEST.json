@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "organization": "MindSparQ-EcoSystem",
+  "repository": "mindsparq-official-website",
+  "visibility": "PUBLIC",
+  "description": "Official digital platform, learning portal, and integrated Control Center (CMS, CRM, Real Analytics, SEO & AI Center) for MindSparQ Education & Technology in Butwal, Nepal.",
+  "primary_language": "TypeScript",
+  "default_branch": "main",
+  "topics": [
+    "typescript",
+    "web-apps",
+    "websites"
+  ],
+  "status": "Initial integration; project audit pending",
+  "preserve_existing_architecture": true,
+  "audit_before_modification": true,
+  "no_secrets_in_git": true,
+  "production_deployment_requires_approval": true
+}
